@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bundle id="com.system76.CosmicThemeBundle.abstract-1-light">
+<bundle id="com.system76.constellations.abstract-2-dark">
   <source type="git"
           url="https://github.com/pop-os/system76-constellations.git"
-          commit="fd6a91aacfa0396d1271f78a21e5d1099df14bf3"
-          path="SethStormR/abstract-1-light"/>
+          commit="bc75c67a9d322a038221db475b27042cfe0f978d"
+          path="SethStormR/abstract-2-dark"/>
   <developer id="com.system76.SethStormR">
     <name>Seth Storm Rosenaa for System76</name>
   </developer>

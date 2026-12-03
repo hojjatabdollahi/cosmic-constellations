@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bundle id="com.system76.CosmicThemeBundle.underwater-dark">
+<bundle id="com.system76.constellations.mirror-grove-blue-dark">
   <source type="git"
           url="https://github.com/pop-os/system76-constellations.git"
-          commit="fd6a91aacfa0396d1271f78a21e5d1099df14bf3"
-          path="maria-komarova/underwater-dark"/>
+          commit="bc75c67a9d322a038221db475b27042cfe0f978d"
+          path="maria-komarova/mirror-grove-blue-dark"/>
   <developer id="com.system76.maria-komarova">
     <name>Maria Komarova for System76</name>
   </developer>
