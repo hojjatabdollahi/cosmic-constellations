@@ -48,11 +48,22 @@ build-changed:
     shopt -s lastpipe
     git fetch origin master
     fail=0
-    git diff --name-only origin/master...HEAD | grep '^bundle/' | cut -d / -f2 | sort | uniq | while read id
+    git diff --name-only --no-renames origin/master...HEAD -- bundle | sort -u | while read path
     do
-        if [ -f "bundle/${id}/${id}.xml" ]
+        id="$(echo "${path}" | cut -d / -f 2)"
+        # A pin is bundle/<id>/<id>.xml and nothing else goes under bundle/.
+        if [ "${path}" != "bundle/${id}/${id}.xml" ]
         then
-            just build ${id} || fail=1
+            if [ -e "${path}" ]
+            then
+                echo "${path}: a pin must be at bundle/<id>/<id>.xml, and nothing else belongs under bundle/"
+                fail=1
+            fi
+            continue
+        fi
+        if [ -f "${path}" ]
+        then
+            just build "${id}" || fail=1
         else
             echo "${id} pin removed, nothing to build"
         fi
