@@ -1,6 +1,6 @@
 # The cosmic-bundle-validator release to use.
-validator_version := "0.3.4"
-validator_sha256 := "36a2e00ed17f77a2cb640360ef7731ba7b26b67a0de78298ba6fc364c53e7644"
+validator_version := "0.3.5"
+validator_sha256 := "6622f151af29239ce7d116090f08d9e9ebfc457866beed516cdc3bb590f8a0da"
 validator_url := "https://github.com/pop-os/cosmic-bundle-validator/releases/download/v" + validator_version + "/cosmic-bundle-validator-x86_64-linux"
 validator := env("VALIDATOR", ".cache/cosmic-bundle-validator-" + validator_version)
 
