@@ -2,11 +2,21 @@
 <bundle id="io.github.hojjatabdollahi.cxc-breeze">
   <source type="git"
           url="https://github.com/hojjatabdollahi/cxc-breeze"
-          commit="7024d5ef33927de9b44ae65febc7cd8e3d0a1a45"
+          commit="6dadff0c0f03843a1f1aa85eb8b38dcca65f08f9"
           path="light"/>
   <developer id="io.github.hojjatabdollahi">
     <name>Hojjat</name>
   </developer>
   <project_license>GPL-3.0-or-later AND LGPL-2.0-or-later AND LGPL-3.0-or-later AND MIT AND Bitstream-Vera AND CC-BY-SA-4.0</project_license>
   <metadata_license>CC0-1.0</metadata_license>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://github.com/hojjatabdollahi/cxc-breeze/releases/download/v1.1.0/light-2.jpg</image>
+      <caption>The Breeze desktop</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://github.com/hojjatabdollahi/cxc-breeze/releases/download/v1.1.0/light-1.jpg</image>
+      <caption>The COSMIC apps</caption>
+    </screenshot>
+  </screenshots>
 </bundle>
