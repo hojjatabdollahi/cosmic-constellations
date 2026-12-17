@@ -1,0 +1,53 @@
+name: Comment
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - run: |
+          # workflow_run does not say which pull request a fork's run is for find it by commit.
+          # TODO: find a better solution?!
+          pr="$(gh pr list --state open --search "$HEAD_SHA" --json number --jq '.[0].number')"
+          if [ -z "$pr" ]; then
+            echo "no open pull request for $HEAD_SHA"
+            exit 0
+          fi
+
+          # clean up the summary file in case things are abnormal
+          summary="CI did not write a summary. See the build log."
+          if gh run download "$RUN_ID" -n summary -D summary 2>/dev/null; then
+            summary="$(sed 's/@/@\xe2\x80\x8b/g' summary/summary.md | head -c 50000)"
+          fi
+
+          if [ "$CONCLUSION" = "success" ]; then
+            status="✅ Every changed theme built."
+          else
+            status="❌ The build failed ($CONCLUSION)."
+          fi
+          links="[Build log]($RUN_URL)"
+          artifact="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/artifacts" \
+            --jq '.artifacts[] | select(.name == "bundles") | .id')"
+          if [ -n "$artifact" ]; then
+            links="$links · [Download the zips and logs]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$RUN_ID/artifacts/$artifact)"
+          fi
+
+          body="$status"$'\n\n'"$summary"$'\n\n'"$links · commit $HEAD_SHA"
+          # update the same comment for every push
+          gh pr comment "$pr" --edit-last --create-if-none --body "$body"
