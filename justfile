@@ -1,14 +1,14 @@
 # The cosmic-bundle-validator release to use.
-validator_version := "0.3.5"
-validator_sha256 := "6622f151af29239ce7d116090f08d9e9ebfc457866beed516cdc3bb590f8a0da"
+validator_version := "0.3.6"
+validator_sha256 := "eeebdea5c63a21387949bade13269e17b72458c767c63f5ce1b2ab4efe0f59aa"
 validator_url := "https://github.com/pop-os/cosmic-bundle-validator/releases/download/v" + validator_version + "/cosmic-bundle-validator-x86_64-linux"
 validator := env("VALIDATOR", ".cache/cosmic-bundle-validator-" + validator_version)
 
-build id: fetch-validator
+build id *flags: fetch-validator
     #!/usr/bin/env bash
     set -eo pipefail
     mkdir -p "log/bundle/{{id}}"
-    "{{validator}}" build "bundle/{{id}}/{{id}}.xml" --out out 2>&1 | tee "log/bundle/{{id}}/build.txt"
+    "{{validator}}" build "bundle/{{id}}/{{id}}.xml" --out out {{flags}} 2>&1 | tee "log/bundle/{{id}}/build.txt"
 
 # Build every new or changed pin, then write out/catalog.xml listing those that built
 repo base_url: fetch-validator
@@ -41,7 +41,7 @@ repo base_url: fetch-validator
     done
     "{{validator}}" catalog bundle out "{{base_url}}" 2>&1 | tee log/catalog.txt
 
-# Build pins changed from origin/master
+# Build pins changed from origin/master, each with an out/<id>.json report for `just summary`
 build-changed:
     #!/usr/bin/env bash
     set -e
@@ -63,12 +63,16 @@ build-changed:
         fi
         if [ -f "${path}" ]
         then
-            just build "${id}" || fail=1
+            just build "${id}" --json-report || fail=1
         else
             echo "${id} pin removed, nothing to build"
         fi
     done
     exit "${fail}"
+
+# Write out/summary.md, a table of the pins changed from origin/master
+summary:
+    python3 scripts/pr-summary.py
 
 # Download the pinned validator release, unless $VALIDATOR points at one
 [private]

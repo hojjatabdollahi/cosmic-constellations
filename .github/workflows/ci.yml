@@ -14,9 +14,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes just
           just build-changed
+      - name: Summarize the changed themes
+        if: ${{ always() }}
+        run: just summary
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
+          name: summary
+          path: out/summary.md
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: bundles
           path: |
             log
             out
