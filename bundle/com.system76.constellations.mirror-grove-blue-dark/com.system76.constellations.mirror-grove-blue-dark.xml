@@ -2,7 +2,7 @@
 <bundle id="com.system76.constellations.mirror-grove-blue-dark">
   <source type="git"
           url="https://github.com/pop-os/system76-constellations.git"
-          commit="bc75c67a9d322a038221db475b27042cfe0f978d"
+          commit="5a90fccda2538242a1d94b6223b5e96fe04eee90"
           path="maria-komarova/mirror-grove-blue-dark"/>
   <developer id="com.system76.maria-komarova">
     <name>Maria Komarova for System76</name>

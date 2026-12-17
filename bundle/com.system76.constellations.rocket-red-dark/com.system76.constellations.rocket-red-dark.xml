@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bundle id="com.system76.constellations.rocket-red-dark">
+  <source type="git"
+          url="https://github.com/pop-os/system76-constellations.git"
+          commit="5a90fccda2538242a1d94b6223b5e96fe04eee90"
+          path="SethStormR/rocket-red-dark"/>
+  <developer id="com.system76.SethStormR">
+    <name>Seth Storm Rosenaa for System76</name>
+  </developer>
+  <project_license>GPL-3.0-or-later AND CC-BY-SA-4.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+</bundle>
