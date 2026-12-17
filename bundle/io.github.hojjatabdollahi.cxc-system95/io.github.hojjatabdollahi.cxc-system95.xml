@@ -2,15 +2,19 @@
 <bundle id="io.github.hojjatabdollahi.cxc-system95">
   <source type="git"
           url="https://github.com/hojjatabdollahi/cxc-system95"
-          commit="2ab00bc9e4ded4d4b16e8aea99b37a46fc673ed5"/>
+          commit="7361f52c05ee4d22406f86713565e4ac4864f184"/>
   <developer id="io.github.hojjatabdollahi">
     <name>Hojjat</name>
   </developer>
   <project_license>GPL-3.0-or-later</project_license>
   <screenshots>
     <screenshot type="default">
-      <image>https://github.com/hojjatabdollahi/cxc-system95/releases/download/v1.0.0/desktop.png</image>
+      <image>https://github.com/hojjatabdollahi/cxc-system95/releases/download/v1.1.0/light-2.jpg</image>
       <caption>The System95 desktop</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://github.com/hojjatabdollahi/cxc-system95/releases/download/v1.1.0/light-1.jpg</image>
+      <caption>The COSMIC apps</caption>
     </screenshot>
   </screenshots>
 </bundle>
