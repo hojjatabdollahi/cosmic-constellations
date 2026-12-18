@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bundle id="com.system76.CosmicThemeBundle.windows-xp">
+  <source type="git"
+          url="https://github.com/hojjatabdollahi/cxc-windows-xp"
+          commit="c29ee4f87f8050e10f808a2f0686c559a7465218"/>
+  <developer id="io.github.hojjatabdollahi">
+    <name>Hojjat</name>
+  </developer>
+  <project_license>GPL-3.0-or-later</project_license>
+</bundle>
